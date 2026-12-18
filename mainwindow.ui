@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>900</width><height>580</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Aplikasi Stok Toko Roti</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="resources.qrc">
+    <normaloff>:/icon.png</normaloff>:/icon.png
+   </iconset>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="vlRoot">
+    <!-- Top Header Title matching sketch -->
+    <item>
+     <widget class="QLabel" name="lblHeaderPage">
+      <property name="font">
+       <font><pointsize>16</pointsize><bold>true</bold></font>
+      </property>
+      <property name="text"><string>Dashboard</string></property>
+      <property name="margin"><number>6</number></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="Line" name="lineHeader">
+      <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="hlMain">
+      <!-- Sidebar kiri sesuai sketsa -->
+      <item>
+       <widget class="QFrame" name="sidebarFrame">
+        <property name="frameShape"><enum>QFrame::Box</enum></property>
+        <property name="maximumSize"><size><width>175</width><height>16777215</height></size></property>
+        <layout class="QVBoxLayout" name="vlSidebar">
+         <item><widget class="QPushButton" name="btnDashboard"><property name="text"><string>Dashboard</string></property><property name="minimumHeight"><number>34</number></property></widget></item>
+         <item><widget class="QPushButton" name="btnBahan"><property name="text"><string>Bahan Baku</string></property><property name="minimumHeight"><number>34</number></property></widget></item>
+         <item><widget class="QPushButton" name="btnProdukResep"><property name="text"><string>Produk dan Resep</string></property><property name="minimumHeight"><number>34</number></property></widget></item>
+         <item><widget class="QPushButton" name="btnProduksi"><property name="text"><string>Produksi</string></property><property name="minimumHeight"><number>34</number></property></widget></item>
+         <item><widget class="QPushButton" name="btnLaporan"><property name="text"><string>Laporan</string></property><property name="minimumHeight"><number>34</number></property></widget></item>
+         <item><spacer name="spSidebar"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+        </layout>
+       </widget>
+      </item>
+      <!-- Area konten kanan (QStackedWidget) -->
+      <item>
+       <widget class="QStackedWidget" name="stackedWidget">
+        <property name="currentIndex"><number>0</number></property>
+
+        <!-- Page 0: Dashboard (sesuai sketsa hal 14) -->
+        <widget class="QWidget" name="pageDashboard">
+         <layout class="QVBoxLayout" name="vlDash">
+          <item>
+           <layout class="QHBoxLayout" name="hlCards">
+            <item>
+             <widget class="QGroupBox" name="grpMenipis">
+              <property name="title"><string>Jumlah bahan menipis</string></property>
+              <layout class="QVBoxLayout">
+               <item>
+                <widget class="QLabel" name="lblJumlahMenipis">
+                 <property name="font"><font><pointsize>20</pointsize><bold>true</bold></font></property>
+                 <property name="alignment"><set>Qt::AlignCenter</set></property>
+                 <property name="text"><string>0</string></property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="grpBatch">
+              <property name="title"><string>Total batch produksi hari ini</string></property>
+              <layout class="QVBoxLayout">
+               <item>
+                <widget class="QLabel" name="lblTotalBatch">
+                 <property name="font"><font><pointsize>20</pointsize><bold>true</bold></font></property>
+                 <property name="alignment"><set>Qt::AlignCenter</set></property>
+                 <property name="text"><string>0</string></property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grpTabelMenipis">
+            <property name="title"><string>Bahan Menipis</string></property>
+            <layout class="QVBoxLayout">
+             <item>
+              <widget class="QTableWidget" name="tableMenipis">
+               <column><property name="text"><string>Nama</string></property></column>
+               <column><property name="text"><string>Stok</string></property></column>
+               <column><property name="text"><string>Stok Minimum</string></property></column>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+
+        <!-- Page 1: Bahan Baku (form kiri + tombol vertikal kanan + tabel bawah, sesuai sketsa hal 14) -->
+        <widget class="QWidget" name="pageBahan">
+         <layout class="QVBoxLayout" name="vlBahan">
+          <item>
+           <widget class="QGroupBox" name="grpFormBahan">
+            <property name="title"><string>Data Bahan Baku</string></property>
+            <layout class="QHBoxLayout" name="hlFormBahan">
+             <item>
+              <layout class="QFormLayout" name="formBahan">
+               <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Kode</string></property></widget></item>
+               <item row="0" column="1"><widget class="QLineEdit" name="editKodeBahan"/></item>
+               <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Nama</string></property></widget></item>
+               <item row="1" column="1"><widget class="QLineEdit" name="editNamaBahan"/></item>
+               <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Stok</string></property></widget></item>
+               <item row="2" column="1"><widget class="QDoubleSpinBox" name="spinStokBahan"><property name="maximum"><double>100000.0</double></property></widget></item>
+               <item row="3" column="0"><widget class="QLabel"><property name="text"><string>Satuan</string></property></widget></item>
+               <item row="3" column="1">
+                <widget class="QComboBox" name="comboSatuanBahan">
+                 <item><property name="text"><string>kg</string></property></item>
+                 <item><property name="text"><string>gram</string></property></item>
+                 <item><property name="text"><string>liter</string></property></item>
+                 <item><property name="text"><string>butir</string></property></item>
+                </widget>
+               </item>
+               <item row="4" column="0"><widget class="QLabel"><property name="text"><string>Harga (Rp)</string></property></widget></item>
+               <item row="4" column="1"><widget class="QDoubleSpinBox" name="spinHargaBahan"><property name="maximum"><double>10000000.0</double></property></widget></item>
+               <item row="5" column="0"><widget class="QLabel"><property name="text"><string>Stok Minimum</string></property></widget></item>
+               <item row="5" column="1"><widget class="QDoubleSpinBox" name="spinStokMinBahan"><property name="maximum"><double>100000.0</double></property></widget></item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="vlBtnBahan">
+               <item><widget class="QPushButton" name="btnTambahBahan"><property name="text"><string>Tambah</string></property><property name="minimumWidth"><number>95</number></property></widget></item>
+               <item><widget class="QPushButton" name="btnUbahBahan"><property name="text"><string>Ubah</string></property><property name="minimumWidth"><number>95</number></property></widget></item>
+               <item><widget class="QPushButton" name="btnHapusBahan"><property name="text"><string>Hapus</string></property><property name="minimumWidth"><number>95</number></property></widget></item>
+               <item><spacer name="spBtnBahan"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblDaftarBahan"><property name="text"><string>Daftar Bahan</string></property></widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tableBahan">
+            <column><property name="text"><string>Kode</string></property></column>
+            <column><property name="text"><string>Nama</string></property></column>
+            <column><property name="text"><string>Stok</string></property></column>
+            <column><property name="text"><string>Satuan</string></property></column>
+            <column><property name="text"><string>Harga (Rp)</string></property></column>
+            <column><property name="text"><string>Stok Minimum</string></property></column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+
+        <!-- Page 2: Produk & Resep (tombol di kanan form, sesuai sketsa hal 15) -->
+        <widget class="QWidget" name="pageProdukResep">
+         <layout class="QVBoxLayout" name="vlProduk">
+          <item>
+           <widget class="QGroupBox" name="grpProduk">
+            <property name="title"><string>Produk</string></property>
+            <layout class="QHBoxLayout">
+             <item>
+              <layout class="QFormLayout">
+               <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Kode</string></property></widget></item>
+               <item row="0" column="1"><widget class="QLineEdit" name="editKodeProduk"/></item>
+               <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Nama</string></property></widget></item>
+               <item row="1" column="1"><widget class="QLineEdit" name="editNamaProduk"/></item>
+               <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Hasil per Batch</string></property></widget></item>
+               <item row="2" column="1"><widget class="QSpinBox" name="spinHasilBatch"><property name="minimum"><number>1</number></property><property name="maximum"><number>10000</number></property></widget></item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnTambahProduk">
+               <property name="text"><string>Tambah Produk</string></property>
+               <property name="minimumWidth"><number>130</number></property>
+               <property name="minimumHeight"><number>38</number></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grpResep">
+            <property name="title"><string>Tambah Bahan ke Resep</string></property>
+            <layout class="QHBoxLayout">
+             <item>
+              <layout class="QFormLayout">
+               <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Produk</string></property></widget></item>
+               <item row="0" column="1"><widget class="QComboBox" name="comboProdukResep"/></item>
+               <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Bahan</string></property></widget></item>
+               <item row="1" column="1"><widget class="QComboBox" name="comboBahanResep"/></item>
+               <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Takaran</string></property></widget></item>
+               <item row="2" column="1"><widget class="QDoubleSpinBox" name="spinTakaranResep"><property name="maximum"><double>10000.0</double></property></widget></item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnTambahResep">
+               <property name="text"><string>Tambah Bahan
+ke Resep</string></property>
+               <property name="minimumWidth"><number>130</number></property>
+               <property name="minimumHeight"><number>44</number></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblJudulResep"><property name="text"><string>Resep Produk</string></property></widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tableResep">
+            <column><property name="text"><string>Bahan</string></property></column>
+            <column><property name="text"><string>Takaran</string></property></column>
+            <column><property name="text"><string>Satuan</string></property></column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+
+        <!-- Page 3: Produksi (sesuai sketsa hal 16 atas) -->
+        <widget class="QWidget" name="pageProduksi">
+         <layout class="QVBoxLayout" name="vlProduksi">
+          <item>
+           <widget class="QGroupBox" name="grpFormProduksi">
+            <property name="title"><string>Input Produksi</string></property>
+            <layout class="QFormLayout">
+             <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Produk</string></property></widget></item>
+             <item row="0" column="1"><widget class="QComboBox" name="comboProdukProduksi"/></item>
+             <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Jumlah Batch</string></property></widget></item>
+             <item row="1" column="1"><widget class="QSpinBox" name="spinJumlahBatch"><property name="minimum"><number>1</number></property><property name="maximum"><number>1000</number></property></widget></item>
+             <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Penanggung Jawab</string></property></widget></item>
+             <item row="2" column="1"><widget class="QLineEdit" name="editPenanggungJawab"/></item>
+             <item row="3" column="0"><widget class="QLabel"><property name="text"><string>Tanggal</string></property></widget></item>
+             <item row="3" column="1"><widget class="QDateEdit" name="dateProduksi"><property name="displayFormat"><string>dd-MM-yyyy</string></property></widget></item>
+             <item row="4" column="1"><widget class="QPushButton" name="btnProsesProduksi"><property name="text"><string>Proses Produksi</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="grpHasilProduksi">
+            <property name="title"><string>Hasil</string></property>
+            <layout class="QVBoxLayout">
+             <item>
+              <widget class="QLabel" name="lblHasilProduksi">
+               <property name="text"><string>Belum ada proses produksi.</string></property>
+               <property name="alignment"><set>Qt::AlignTop|Qt::AlignLeft</set></property>
+               <property name="minimumHeight"><number>120</number></property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item><spacer name="spProd"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+         </layout>
+        </widget>
+
+        <!-- Page 4: Laporan (sesuai sketsa hal 16 bawah) -->
+        <widget class="QWidget" name="pageLaporan">
+         <layout class="QVBoxLayout" name="vlLaporan">
+          <item>
+           <widget class="QGroupBox" name="grpFilterLaporan">
+            <property name="title"><string>Filter Tanggal</string></property>
+            <layout class="QHBoxLayout">
+             <item><widget class="QLabel"><property name="text"><string>Tanggal Awal</string></property></widget></item>
+             <item><widget class="QDateEdit" name="dateAwal"><property name="displayFormat"><string>dd-MM-yyyy</string></property></widget></item>
+             <item><widget class="QLabel"><property name="text"><string>Tanggal Akhir</string></property></widget></item>
+             <item><widget class="QDateEdit" name="dateAkhir"><property name="displayFormat"><string>dd-MM-yyyy</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnTampilkanLaporan"><property name="text"><string>Tampilkan</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Rekap Stok Bahan</string></property></widget></item>
+          <item>
+           <widget class="QTableWidget" name="tableRekapStok">
+            <column><property name="text"><string>Kode</string></property></column>
+            <column><property name="text"><string>Nama</string></property></column>
+            <column><property name="text"><string>Stok</string></property></column>
+            <column><property name="text"><string>Satuan</string></property></column>
+           </widget>
+          </item>
+          <item><widget class="QLabel"><property name="text"><string>Ringkasan Produksi</string></property></widget></item>
+          <item>
+           <widget class="QTableWidget" name="tableRingkasanProduksi">
+            <column><property name="text"><string>Tanggal</string></property></column>
+            <column><property name="text"><string>Produk</string></property></column>
+            <column><property name="text"><string>Batch</string></property></column>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item><widget class="QPushButton" name="btnEksporLaporan"><property name="text"><string>Ekspor ke CSV</string></property></widget></item>
+            <item><spacer name="spEkspor"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>
