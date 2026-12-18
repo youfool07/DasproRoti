@@ -1,0 +1,8 @@
+build/
+.qtcreator/
+*.pro.user
+*.pro.user.*
+*.o
+*.exe
+*.csv
+!sample_*.csv
