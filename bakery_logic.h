@@ -40,6 +40,26 @@ bool tambahBahan(std::vector<BahanBaku>& daftar, const BahanBaku& baru);
 bool ubahBahan(std::vector<BahanBaku>& daftar, const std::string& kode, const BahanBaku& data);
 bool hapusBahan(std::vector<BahanBaku>& daftar, const std::vector<Resep>& resep, const std::string& kode);
 
+bool tambahProduk(std::vector<Produk>& daftar, const Produk& baru);
+bool tambahResep(std::vector<Resep>& daftarResep, const Resep& baru);
+
+bool catatProduksi(
+    std::vector<Produksi>& riwayat,
+    std::vector<BahanBaku>& bahan,
+    const std::vector<Resep>& resep,
+    std::vector<Produk>& produk,
+    const std::string& tanggal,
+    const std::string& kodeProduk,
+    int batch,
+    const std::string& penanggungJawab,
+    std::string& pesanHasil
+);
+
+std::vector<BahanBaku> cekStokMinimum(const std::vector<BahanBaku>& daftar);
+std::string konversiTanggal(const std::string& ddmmyyyy);
+int hitungTotalBatchPeriode(const std::vector<Produksi>& riwayat, const std::string& tglAwal, const std::string& tglAkhir);
+bool tanggalValid(const std::string& ddmmyyyy);
+
 bool simpanBahan(const std::vector<BahanBaku>& daftar, const std::string& namaFile);
 bool muatBahan(std::vector<BahanBaku>& daftar, const std::string& namaFile);
 
