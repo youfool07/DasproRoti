@@ -9,7 +9,7 @@
                     "PATH": "C:\\Qt\\6.12.0\\mingw_64\\bin;C:\\Qt\\Tools\\mingw1310_64\\bin;${env:PATH}"
                 }
             },
-            "command": "if (Test-Path build/vscode) { Remove-Item -Recurse -Force build/vscode }; mkdir build/vscode; cd build/vscode; qmake.exe ../../daspro.pro; mingw32-make.exe",
+            "command": "if (Test-Path build) { Remove-Item -Recurse -Force build}; mkdir build; cd build; qmake.exe ../daspro.pro; mingw32-make.exe",
             "group": {
                 "kind": "build",
                 "isDefault": false

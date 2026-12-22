@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QDate>
+#include <QDir>
 #include <QMessageBox>
 #include <iostream>
 #include <fstream>
@@ -16,6 +17,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->dateAwal->setDate(QDate::currentDate().addDays(-7));
     ui->dateAkhir->setDate(QDate::currentDate());
 
+    QDir().mkpath("data");
     muatSemuaData();
     refreshComboBox();
     refreshTabelBahan();
@@ -43,17 +45,17 @@ void MainWindow::closeEvent(QCloseEvent *event) {
 }
 
 void MainWindow::muatSemuaData() {
-    muatBahan(daftarBahan, "bahan.csv");
-    muatProduk(daftarProduk, "produk.csv");
-    muatResep(daftarResep, "resep.csv");
-    muatProduksi(riwayatProduksi, "produksi.csv");
+    muatBahan(daftarBahan, "data/bahan.csv");
+    muatProduk(daftarProduk, "data/produk.csv");
+    muatResep(daftarResep, "data/resep.csv");
+    muatProduksi(riwayatProduksi, "data/produksi.csv");
 }
 
 bool MainWindow::simpanSemuaData() {
-    bool ok1 = simpanBahan(daftarBahan, "bahan.csv");
-    bool ok2 = simpanProduk(daftarProduk, "produk.csv");
-    bool ok3 = simpanResep(daftarResep, "resep.csv");
-    bool ok4 = simpanProduksi(riwayatProduksi, "produksi.csv");
+    bool ok1 = simpanBahan(daftarBahan, "data/bahan.csv");
+    bool ok2 = simpanProduk(daftarProduk, "data/produk.csv");
+    bool ok3 = simpanResep(daftarResep, "data/resep.csv");
+    bool ok4 = simpanProduksi(riwayatProduksi, "data/produksi.csv");
     return ok1 && ok2 && ok3 && ok4;
 }
 
@@ -214,8 +216,8 @@ void MainWindow::on_btnTambahBahan_clicked() {
         return;
     }
 
-    if (!simpanBahan(daftarBahan, "bahan.csv")) {
-        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas bahan.csv.");
+    if (!simpanBahan(daftarBahan, "data/bahan.csv")) {
+        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas data/bahan.csv.");
         return;
     }
 
@@ -238,8 +240,8 @@ void MainWindow::on_btnUbahBahan_clicked() {
         return;
     }
 
-    if (!simpanBahan(daftarBahan, "bahan.csv")) {
-        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas bahan.csv.");
+    if (!simpanBahan(daftarBahan, "data/bahan.csv")) {
+        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas data/bahan.csv.");
         return;
     }
 
@@ -263,8 +265,8 @@ void MainWindow::on_btnHapusBahan_clicked() {
         return;
     }
 
-    if (!simpanBahan(daftarBahan, "bahan.csv")) {
-        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas bahan.csv.");
+    if (!simpanBahan(daftarBahan, "data/bahan.csv")) {
+        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas data/bahan.csv.");
         return;
     }
 
@@ -296,8 +298,8 @@ void MainWindow::on_btnTambahProduk_clicked() {
         return;
     }
 
-    if (!simpanProduk(daftarProduk, "produk.csv")) {
-        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas produk.csv.");
+    if (!simpanProduk(daftarProduk, "data/produk.csv")) {
+        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas data/produk.csv.");
         return;
     }
 
@@ -321,8 +323,8 @@ void MainWindow::on_btnTambahResep_clicked() {
         return;
     }
 
-    if (!simpanResep(daftarResep, "resep.csv")) {
-        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas resep.csv.");
+    if (!simpanResep(daftarResep, "data/resep.csv")) {
+        QMessageBox::warning(this, "Gagal", "Gagal menulis berkas data/resep.csv.");
         return;
     }
 
@@ -365,9 +367,9 @@ void MainWindow::on_btnTampilkanLaporan_clicked() {
 }
 
 void MainWindow::on_btnEksporLaporan_clicked() {
-    ofstream file("laporan.csv");
+    ofstream file("data/laporan.csv");
     if (!file) {
-        QMessageBox::warning(this, "Gagal", "Gagal mengekspor laporan ke laporan.csv.");
+        QMessageBox::warning(this, "Gagal", "Gagal mengekspor laporan ke data/laporan.csv.");
         return;
     }
 
@@ -380,8 +382,8 @@ void MainWindow::on_btnEksporLaporan_clicked() {
     }
 
     if (!file.good()) {
-        QMessageBox::warning(this, "Gagal", "Terjadi kesalahan saat menulis laporan.csv.");
+        QMessageBox::warning(this, "Gagal", "Terjadi kesalahan saat menulis data/laporan.csv.");
         return;
     }
-    QMessageBox::information(this, "Berhasil", "Laporan berhasil diekspor ke laporan.csv.");
+    QMessageBox::information(this, "Berhasil", "Laporan berhasil diekspor ke data/laporan.csv.");
 }

@@ -146,17 +146,7 @@ bool tambahResep(vector<Resep>& daftarResep, const Resep& baru) {
     return true;
 }
 
-bool catatProduksi(
-    vector<Produksi>& riwayat,
-    vector<BahanBaku>& bahan,
-    const vector<Resep>& resep,
-    vector<Produk>& produk,
-    const string& tanggal,
-    const string& kodeProduk,
-    int batch,
-    const string& penanggungJawab,
-    string& pesanHasil
-) {
+bool catatProduksi(vector<Produksi>& riwayat, vector<BahanBaku>& bahan, const vector<Resep>& resep, vector<Produk>& produk, const string& tanggal, const string& kodeProduk, int batch, const string& penanggungJawab, string& pesanHasil) {
     if (batch <= 0 || trimTeks(penanggungJawab).empty() || !tanggalValid(tanggal)) {
         pesanHasil = "Status: GAGAL\nInput tidak valid (cek batch, penanggung jawab, dan tanggal).";
         return false;

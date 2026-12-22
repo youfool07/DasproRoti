@@ -5,8 +5,8 @@
             "name": "Run & Debug Qt",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/vscode/release/daspro.exe",
-            "cwd": "${workspaceFolder}/build/vscode/release",
+            "program": "${workspaceFolder}/build/release/daspro.exe",
+            "cwd": "${workspaceFolder}/build/release",
             "args": [],
             "stopAtEntry": false,
             "environment": [
